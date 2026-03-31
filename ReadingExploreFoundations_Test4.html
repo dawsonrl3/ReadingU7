@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Explore Foundations Test 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --navy: #1a2744; --navy-mid: #2c3e6b; --gold: #c8973a; --gold-light: #e8c87a; --cream: #faf8f3; --cream-dark: #f0ece0; --text: #1e1e1e; --text-mid: #4a4a4a; --text-light: #7a7a7a; --border: #d8d2c0; --correct: #2d6a4f; --incorrect: #9b2226; --radius: 6px; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); font-size: 16px; line-height: 1.7; }
+  .site-header { background: var(--navy); padding: 2.5rem 0 2rem; text-align: center; border-bottom: 4px solid var(--gold); }
+  .site-header h1 { font-family: 'Libre Baskerville', serif; color: #fff; font-size: 1.9rem; font-weight: 700; }
+  .site-header .subtitle { color: var(--gold-light); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.4rem; font-weight: 300; }
+  .main-wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .info-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 2rem 2.5rem; margin-bottom: 2.5rem; }
+  .info-card h2 { font-family: 'Libre Baskerville', serif; font-size: 1rem; color: var(--navy); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--cream-dark); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 580px) { .info-grid { grid-template-columns: 1fr; } }
+  .field-group label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 0.4rem; }
+  .field-group input { width: 100%; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.85rem; font-size: 1rem; font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); }
+  .field-group input:focus { outline: none; border-color: var(--navy-mid); background: #fff; }
+  .test-section { margin-bottom: 2.5rem; }
+  .section-header { background: var(--navy); color: #fff; padding: 0.9rem 1.5rem; border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: baseline; gap: 1rem; }
+  .lesson-tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); font-weight: 300; }
+  .section-title { font-family: 'Libre Baskerville', serif; font-size: 1rem; font-weight: 700; }
+  .passage-card { background: var(--cream-dark); border: 1px solid var(--border); border-top: none; padding: 1.5rem 2rem; font-family: 'Libre Baskerville', serif; font-size: 0.93rem; line-height: 1.8; }
+  .passage-card p { margin-bottom: 0.85rem; }
+  .passage-card .para-label { font-weight: 700; color: var(--navy-mid); }
+  .passage-card .section-head { font-weight: 700; color: var(--navy); margin: 0.5rem 0 0.3rem; }
+  .passage-card .footnotes { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.75rem; font-size: 0.82rem; color: var(--text-mid); }
+  .directions-bar { background: #fff; border: 1px solid var(--border); border-top: none; padding: 0.8rem 1.5rem; font-size: 0.85rem; color: var(--navy-mid); font-style: italic; font-family: 'Libre Baskerville', serif; }
+  .questions-block { background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); }
+  .question-row { padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--cream-dark); display: flex; gap: 1rem; align-items: flex-start; }
+  .question-row:last-child { border-bottom: none; }
+  .q-num { font-weight: 700; color: var(--navy-mid); font-size: 0.9rem; min-width: 28px; padding-top: 2px; }
+  .q-body { flex: 1; }
+  .q-text { font-size: 0.95rem; margin-bottom: 0.65rem; }
+  .mc-options { display: flex; flex-direction: column; gap: 0.4rem; }
+  .mc-option { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; padding: 0.4rem 0.65rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.1s; }
+  .mc-option:hover { background: var(--cream); border-color: var(--border); }
+  .mc-option input[type="radio"], .mc-option input[type="checkbox"] { margin-top: 3px; accent-color: var(--navy); }
+  .option-letter { font-weight: 600; color: var(--navy-mid); font-size: 0.85rem; min-width: 18px; }
+  .option-text { font-size: 0.9rem; }
+  .answer-select { border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0.7rem; font-size: 0.9rem; font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--cream); cursor: pointer; min-width: 200px; }
+  .answer-select:focus { outline: none; border-color: var(--navy-mid); background: #fff; }
+  .fill-sentence { font-size: 0.93rem; line-height: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .word-box { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; padding: 0.6rem 0.85rem; background: var(--cream-dark); border: 1px solid var(--border); border-radius: 4px; }
+  .word-pill { background: var(--navy); color: #fff; font-size: 0.82rem; padding: 0.2rem 0.7rem; border-radius: 20px; font-weight: 600; }
+  .submit-area { text-align: center; padding: 2rem 0; }
+  .submit-btn { background: var(--navy); color: #fff; font-family: 'Source Sans 3', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.06em; padding: 0.85rem 3rem; border: none; border-radius: var(--radius); cursor: pointer; }
+  .submit-btn:hover { background: var(--navy-mid); }
+  .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
+  .results-card { display: none; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--gold); border-radius: var(--radius); padding: 2.5rem; text-align: center; margin-top: 2rem; }
+  .results-card.visible { display: block; }
+  .score-display { font-family: 'Libre Baskerville', serif; font-size: 4rem; font-weight: 700; color: var(--navy); line-height: 1; }
+  .score-label { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-top: 0.5rem; }
+  .score-meta { margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; }
+  .status-msg { margin-top: 1.25rem; font-size: 0.88rem; color: var(--text-light); font-style: italic; }
+  .status-msg.ok { color: var(--correct); font-style: normal; font-weight: 600; }
+  .status-msg.err { color: var(--incorrect); }
+  .warning-bar { display: none; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); padding: 0.75rem 1.25rem; margin-bottom: 1rem; font-size: 0.9rem; color: #7a5c00; }
+  .warning-bar.visible { display: block; }
+  .question-row.unanswered { background: #fff9ec; }
+  sup { font-size: 0.7em; vertical-align: super; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="subtitle">Reading Explorer Foundations</div>
+  <h1>Test 4 &mdash; Unit 7</h1>
+</header>
+<div class="main-wrap">
+  <div class="info-card">
+    <h2>Student Information</h2>
+    <div class="info-grid">
+      <div class="field-group"><label for="student-name">Full Name</label><input type="text" id="student-name" placeholder="e.g. Tanaka Yuki" autocomplete="off"></div>
+      <div class="field-group"><label for="student-id">Student Number</label><input type="text" id="student-id" placeholder="e.g. 20240123" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <!-- LESSON A: Understanding Dreams -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Understanding Dreams</span><span class="lesson-tag">Lesson A &bull; Questions 1–5</span></div>
+    <div class="passage-card">
+      <p><em>Did you have any interesting dreams last night?</em></p>
+      <p><span class="para-label">[A]</span> Our dreams come from a part of the brain that contains our thoughts and memories. A person can have up to six dreams a night. Each one usually lasts from 10 to 40 minutes. Everyone dreams, but not everyone remembers their dreams. Most people dream in color, usually with sound. And we usually dream about ourselves and the people we know.</p>
+      <p class="section-head">Why Do We Dream?</p>
+      <p><span class="para-label">[B]</span> Alan Siegel is a scientist who studies dreams. "[Dreams] can tell us a lot about ourselves," he says, "and can help us figure out problems." Another scientist, Robert Stickgold, thinks dreams come from our memories. Stickgold says that dreaming about past events is useful because it helps us learn from them.</p>
+      <p>Here are a few types of dreams and what people think they mean.</p>
+      <p class="section-head">Dream 1: You Meet Someone While in Your Pajamas</p>
+      <p><span class="para-label">[C]</span> This dream may be the result of an embarrassing<sup>1</sup> event in your life. Some people think we dream about embarrassing situations if our brains are trying to deal with<sup>2</sup> an event in our own lives.</p>
+      <p class="section-head">Dream 2: You're Flying</p>
+      <p><span class="para-label">[D]</span> If you dream about flying, you are probably quite happy. This is a good period in your life. You may feel that other people see you as a leader.</p>
+      <p class="section-head">Dream 3: You Didn't Study for a Test</p>
+      <p><span class="para-label">[E]</span> This probably means you are worried about an important future event. If you haven't prepared for it, your dream may be telling you, "It's time to get to work!"</p>
+      <div class="footnotes"><sup>1</sup> If something is <strong>embarrassing</strong>, it makes you feel bad about yourself.<br><sup>2</sup> If you <strong>deal with</strong> a problem, you try to do something about it.</div>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for each question.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="1"><div class="q-num">1.</div><div class="q-body"><div class="q-text">The main purpose of the passage is ____.</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q1" value="a"><span class="option-letter">a.</span><span class="option-text">to give information about dreams</span></label>
+        <label class="mc-option"><input type="radio" name="q1" value="b"><span class="option-letter">b.</span><span class="option-text">to tell the story of a dream researcher</span></label>
+        <label class="mc-option"><input type="radio" name="q1" value="c"><span class="option-letter">c.</span><span class="option-text">to explain how our brains work</span></label>
+        <label class="mc-option"><input type="radio" name="q1" value="d"><span class="option-letter">d.</span><span class="option-text">to describe a famous dream</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="2"><div class="q-num">2.</div><div class="q-body"><div class="q-text">How many dreams can people have each night?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q2" value="a"><span class="option-letter">a.</span><span class="option-text">only one</span></label>
+        <label class="mc-option"><input type="radio" name="q2" value="b"><span class="option-letter">b.</span><span class="option-text">up to six</span></label>
+        <label class="mc-option"><input type="radio" name="q2" value="c"><span class="option-letter">c.</span><span class="option-text">up to 10</span></label>
+        <label class="mc-option"><input type="radio" name="q2" value="d"><span class="option-letter">d.</span><span class="option-text">up to 40</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="3"><div class="q-num">3.</div><div class="q-body"><div class="q-text">In paragraph B, what does <em>[Dreams] can tell us a lot about ourselves</em> mean?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q3" value="a"><span class="option-letter">a.</span><span class="option-text">In dreams, it feels like we are not ourselves.</span></label>
+        <label class="mc-option"><input type="radio" name="q3" value="b"><span class="option-letter">b.</span><span class="option-text">We are always talking to ourselves in our dreams.</span></label>
+        <label class="mc-option"><input type="radio" name="q3" value="c"><span class="option-letter">c.</span><span class="option-text">Dreams help us understand ourselves better.</span></label>
+        <label class="mc-option"><input type="radio" name="q3" value="d"><span class="option-letter">d.</span><span class="option-text">Humans tend to talk a lot about our dreams.</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="4"><div class="q-num">4.</div><div class="q-body"><div class="q-text">According to the passage, what does it mean if you dream about flying?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q4" value="a"><span class="option-letter">a.</span><span class="option-text">You are embarrassed about something.</span></label>
+        <label class="mc-option"><input type="radio" name="q4" value="b"><span class="option-letter">b.</span><span class="option-text">You are remembering something.</span></label>
+        <label class="mc-option"><input type="radio" name="q4" value="c"><span class="option-letter">c.</span><span class="option-text">You are happy about something.</span></label>
+        <label class="mc-option"><input type="radio" name="q4" value="d"><span class="option-letter">d.</span><span class="option-text">You are upset about something.</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="5"><div class="q-num">5.</div><div class="q-body"><div class="q-text">In paragraph E, what does <em>it</em> in <em>If you haven't prepared for it</em> refer to?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q5" value="a"><span class="option-letter">a.</span><span class="option-text">a dream</span></label>
+        <label class="mc-option"><input type="radio" name="q5" value="b"><span class="option-letter">b.</span><span class="option-text">a future event</span></label>
+        <label class="mc-option"><input type="radio" name="q5" value="c"><span class="option-letter">c.</span><span class="option-text">your memory</span></label>
+        <label class="mc-option"><input type="radio" name="q5" value="d"><span class="option-letter">d.</span><span class="option-text">a good period</span></label>
+      </div></div></div>
+    </div>
+  </div>
+
+  <!-- LESSON A: Mendeleev -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Mendeleev's Periodic Table Dream</span><span class="lesson-tag">Lesson A &bull; Questions 6–15</span></div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> Any chemistry student has probably heard of the periodic table. This table organizes chemical elements according to their properties. However, not every student knows how this table came to be.</p>
+      <p><span class="para-label">[B]</span> Dimitri Mendeleev was a chemistry professor in St. Petersburg, Russia during the late 1800s. In February of 1869, Mendeleev fell asleep exhausted, after working non-stop for three days. While asleep, he had a dream. In it, he saw a table, with all the elements in place. When he woke up, he wrote down exactly what he saw. The periodic table was born.</p>
+      <p><span class="para-label">[C]</span> How did this dream and discovery happen? Experts say our dreams are the result of our subconscious — the things we are feeling and thinking about without even trying. Mendeleev had been working hard to figure out a way to teach chemistry in a way that people could easily understand. It is possible that his subconscious worked out a solution while he was sleeping.</p>
+      <p><span class="para-label">[D]</span> However, some parts of Mendeleev's dream are a bit more mysterious. There were several empty spaces in Mendeleev's original design. He said there were more elements yet to be discovered, and he even predicted the properties of those missing elements. Over the next 15 years, those "missing" elements were discovered. Mendeleev's predictions were proven to be accurate. Had Mendeleev's dream given him a vision of the future? If so, it wouldn't have been the first time that someone's dream actually came true.</p>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for each question (Q6–10). Then complete the concept map using words from the box (Q11–15).</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="6"><div class="q-num">6.</div><div class="q-body"><div class="q-text">What is this passage mainly about?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q6" value="a"><span class="option-letter">a.</span><span class="option-text">how the periodic table was created</span></label>
+        <label class="mc-option"><input type="radio" name="q6" value="b"><span class="option-letter">b.</span><span class="option-text">how the periodic table is organized</span></label>
+        <label class="mc-option"><input type="radio" name="q6" value="c"><span class="option-letter">c.</span><span class="option-text">how the periodic table is used in chemistry class</span></label>
+        <label class="mc-option"><input type="radio" name="q6" value="d"><span class="option-letter">d.</span><span class="option-text">how the periodic table made Dimitri Mendeleev famous</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="7"><div class="q-num">7.</div><div class="q-body"><div class="q-text">In paragraph A, which term means "the weight, size, and other characteristics of something"?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q7" value="a"><span class="option-letter">a.</span><span class="option-text">chemical</span></label>
+        <label class="mc-option"><input type="radio" name="q7" value="b"><span class="option-letter">b.</span><span class="option-text">periodic table</span></label>
+        <label class="mc-option"><input type="radio" name="q7" value="c"><span class="option-letter">c.</span><span class="option-text">properties</span></label>
+        <label class="mc-option"><input type="radio" name="q7" value="d"><span class="option-letter">d.</span><span class="option-text">element</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="8"><div class="q-num">8.</div><div class="q-body"><div class="q-text">What was Mendeleev working so hard on?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q8" value="a"><span class="option-letter">a.</span><span class="option-text">discovering the next element</span></label>
+        <label class="mc-option"><input type="radio" name="q8" value="b"><span class="option-letter">b.</span><span class="option-text">teaching students how to use the periodic table</span></label>
+        <label class="mc-option"><input type="radio" name="q8" value="c"><span class="option-letter">c.</span><span class="option-text">finding a better way to teach chemistry</span></label>
+        <label class="mc-option"><input type="radio" name="q8" value="d"><span class="option-letter">d.</span><span class="option-text">understanding the meaning of dreams</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="9"><div class="q-num">9.</div><div class="q-body"><div class="q-text">Which of the following phrases from the passage means "to find a solution"?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q9" value="a"><span class="option-letter">a.</span><span class="option-text">to work out</span></label>
+        <label class="mc-option"><input type="radio" name="q9" value="b"><span class="option-letter">b.</span><span class="option-text">to work non-stop</span></label>
+        <label class="mc-option"><input type="radio" name="q9" value="c"><span class="option-letter">c.</span><span class="option-text">to work hard</span></label>
+        <label class="mc-option"><input type="radio" name="q9" value="d"><span class="option-letter">d.</span><span class="option-text">to work as</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="10"><div class="q-num">10.</div><div class="q-body"><div class="q-text">According to the last two sentences, does the author think Mendeleev's dream gave him a view of the future?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q10" value="a"><span class="option-letter">a.</span><span class="option-text">Yes, the author is sure of it.</span></label>
+        <label class="mc-option"><input type="radio" name="q10" value="b"><span class="option-letter">b.</span><span class="option-text">No, the author thinks that is impossible.</span></label>
+        <label class="mc-option"><input type="radio" name="q10" value="c"><span class="option-letter">c.</span><span class="option-text">Maybe. The author thinks it is possible because it has happened before.</span></label>
+        <label class="mc-option"><input type="radio" name="q10" value="d"><span class="option-letter">d.</span><span class="option-text">The author does not say whether or not it is possible.</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="11"><div class="q-num">11.</div><div class="q-body">
+        <div class="word-box"><span class="word-pill">cause</span><span class="word-pill">elements</span><span class="word-pill">mysterious</span><span class="word-pill">solution</span><span class="word-pill">subconscious</span></div>
+        <div class="q-text">Concept Map — Complete with the correct word from the box.</div>
+        <div class="fill-sentence">Mendeleev's dream came from his ____: <select class="answer-select" id="q11"><option value="">— select —</option><option value="subconscious">subconscious</option><option value="cause">cause</option><option value="mysterious">mysterious</option><option value="solution">solution</option><option value="elements">elements</option></select></div>
+      </div></div>
+      <div class="question-row" data-q="12"><div class="q-num">12.</div><div class="q-body"><div class="fill-sentence">The ____ of the dream: working hard on chemistry. <select class="answer-select" id="q12"><option value="">— select —</option><option value="subconscious">subconscious</option><option value="cause">cause</option><option value="mysterious">mysterious</option><option value="solution">solution</option><option value="elements">elements</option></select></div></div></div>
+      <div class="question-row" data-q="13"><div class="q-num">13.</div><div class="q-body"><div class="fill-sentence">Some parts of Mendeleev's dream are ____. <select class="answer-select" id="q13"><option value="">— select —</option><option value="subconscious">subconscious</option><option value="cause">cause</option><option value="mysterious">mysterious</option><option value="solution">solution</option><option value="elements">elements</option></select></div></div></div>
+      <div class="question-row" data-q="14"><div class="q-num">14.</div><div class="q-body"><div class="fill-sentence">The dream provided a ____ to organizing chemistry. <select class="answer-select" id="q14"><option value="">— select —</option><option value="subconscious">subconscious</option><option value="cause">cause</option><option value="mysterious">mysterious</option><option value="solution">solution</option><option value="elements">elements</option></select></div></div></div>
+      <div class="question-row" data-q="15"><div class="q-num">15.</div><div class="q-body"><div class="fill-sentence">Mendeleev saw a table with all the chemical ____ in place. <select class="answer-select" id="q15"><option value="">— select —</option><option value="subconscious">subconscious</option><option value="cause">cause</option><option value="mysterious">mysterious</option><option value="solution">solution</option><option value="elements">elements</option></select></div></div></div>
+    </div>
+  </div>
+
+  <!-- LESSON A: Vocabulary -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Vocabulary</span><span class="lesson-tag">Lesson A &bull; Questions 16–23</span></div>
+    <div class="directions-bar" style="border-top:1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0;">Directions: Complete each sentence with the correct word from the box. Then match each word to its meaning.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="16"><div class="q-num">16.</div><div class="q-body">
+        <div class="word-box"><span class="word-pill">last</span><span class="word-pill">problem</span><span class="word-pill">result</span><span class="word-pill">useful</span></div>
+        <div class="fill-sentence">You should be proud — your good grades are the <select class="answer-select" id="q16"><option value="">— select —</option><option value="last">last</option><option value="problem">problem</option><option value="result">result</option><option value="useful">useful</option></select> of your hard work.</div>
+      </div></div>
+      <div class="question-row" data-q="17"><div class="q-num">17.</div><div class="q-body"><div class="fill-sentence">I found a very <select class="answer-select" id="q17"><option value="">— select —</option><option value="last">last</option><option value="problem">problem</option><option value="result">result</option><option value="useful">useful</option></select> cookbook at the library. It taught me how to make easy meals.</div></div></div>
+      <div class="question-row" data-q="18"><div class="q-num">18.</div><div class="q-body"><div class="fill-sentence">The batteries in the radio are supposed to <select class="answer-select" id="q18"><option value="">— select —</option><option value="last">last</option><option value="problem">problem</option><option value="result">result</option><option value="useful">useful</option></select> for at least 100 hours.</div></div></div>
+      <div class="question-row" data-q="19"><div class="q-num">19.</div><div class="q-body"><div class="fill-sentence">There's a <select class="answer-select" id="q19"><option value="">— select —</option><option value="last">last</option><option value="problem">problem</option><option value="result">result</option><option value="useful">useful</option></select> with my car. I turn the key to start it, but nothing happens.</div></div></div>
+      <div class="question-row" data-q="20"><div class="q-num">20.</div><div class="q-body">
+        <div class="q-text">Directions: Match each vocabulary word to its meaning.</div>
+        <div class="directions-bar" style="border:1px solid var(--border); border-radius:4px; margin-bottom:0.75rem; font-size:0.82rem; padding:0.5rem 0.85rem;"><strong>a.</strong> something that you remember &nbsp; <strong>b.</strong> a length of time &nbsp; <strong>c.</strong> to get ready for something &nbsp; <strong>d.</strong> feeling upset or nervous about something</div>
+        <div class="fill-sentence"><em>memory</em> → <select class="answer-select" id="q20"><option value="">— select —</option><option value="a">a. something that you remember</option><option value="b">b. a length of time</option><option value="c">c. to get ready for something</option><option value="d">d. feeling upset or nervous about something</option></select></div>
+      </div></div>
+      <div class="question-row" data-q="21"><div class="q-num">21.</div><div class="q-body"><div class="fill-sentence"><em>worried</em> → <select class="answer-select" id="q21"><option value="">— select —</option><option value="a">a. something that you remember</option><option value="b">b. a length of time</option><option value="c">c. to get ready for something</option><option value="d">d. feeling upset or nervous about something</option></select></div></div></div>
+      <div class="question-row" data-q="22"><div class="q-num">22.</div><div class="q-body"><div class="fill-sentence"><em>prepare</em> → <select class="answer-select" id="q22"><option value="">— select —</option><option value="a">a. something that you remember</option><option value="b">b. a length of time</option><option value="c">c. to get ready for something</option><option value="d">d. feeling upset or nervous about something</option></select></div></div></div>
+      <div class="question-row" data-q="23"><div class="q-num">23.</div><div class="q-body"><div class="fill-sentence"><em>period</em> → <select class="answer-select" id="q23"><option value="">— select —</option><option value="a">a. something that you remember</option><option value="b">b. a length of time</option><option value="c">c. to get ready for something</option><option value="d">d. feeling upset or nervous about something</option></select></div></div></div>
+    </div>
+  </div>
+
+  <!-- LESSON B: Seeing the Impossible -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Seeing the Impossible</span><span class="lesson-tag">Lesson B &bull; Questions 24–28</span></div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> Can you believe everything you see? Not always! Sometimes our minds and our eyes make mistakes and get confused.<sup>1</sup> This may be because we are looking at an <em>optical illusion</em>.</p>
+      <p><span class="para-label">[B]</span> The word optical means "related to sight" — the way we see things. An <em>illusion</em> is something that looks different from the way it really is. In short, an optical illusion is a trick that our eyes play on us.</p>
+      <p><span class="para-label">[C]</span> Look at these optical illusions and compare what you see with what your classmates see. The way we see things is often personal, so not everyone will see things the same way.</p>
+      <p class="section-head">1. Are the lines straight?</p>
+      <p><span class="para-label">[D]</span> At a first look, most people say "No." But if you compare the lines against an object with a straight edge, you'll see otherwise. The small circles in the squares help create the illusion.</p>
+      <p class="section-head">2. What color are the squares?</p>
+      <p><span class="para-label">[E]</span> Square 1 is clearly gray. But what about square 2? Is it white? Is it light gray? You may not believe it, but squares 1 and 2 are exactly the same color. Your eyes see the colors, but your brain notices the shadow made by the apple. It therefore decides that the square in the shadow is a lighter color than it really is.</p>
+      <p class="section-head">3. Are the circles moving?</p>
+      <p><span class="para-label">[F]</span> If you look closely at this picture, the circles may appear to move. Of course, this is impossible. How can a picture move? When we see circle-in-circle shapes, like in car wheels, they are usually moving. Our brains are used to seeing these shapes move. When our eyes see this shape, our mind decides that the image is moving. Other scientists believe the illusion of movement is caused by the movements of our eyes as we look at the different colors and patterns of the picture.</p>
+      <div class="footnotes"><sup>1</sup> If you are <strong>confused</strong>, you don't understand something correctly.</div>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for each question.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="24"><div class="q-num">24.</div><div class="q-body"><div class="q-text">What could be another title for this passage?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q24" value="a"><span class="option-letter">a.</span><span class="option-text">When You Have to Look Twice</span></label>
+        <label class="mc-option"><input type="radio" name="q24" value="b"><span class="option-letter">b.</span><span class="option-text">Optical Illusions in Nature</span></label>
+        <label class="mc-option"><input type="radio" name="q24" value="c"><span class="option-letter">c.</span><span class="option-text">The Parts of the Brain</span></label>
+        <label class="mc-option"><input type="radio" name="q24" value="d"><span class="option-letter">d.</span><span class="option-text">How We See in the Dark</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="25"><div class="q-num">25.</div><div class="q-body"><div class="q-text">Which word from the passage means "related to sight"?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q25" value="a"><span class="option-letter">a.</span><span class="option-text">illusion</span></label>
+        <label class="mc-option"><input type="radio" name="q25" value="b"><span class="option-letter">b.</span><span class="option-text">optical</span></label>
+        <label class="mc-option"><input type="radio" name="q25" value="c"><span class="option-letter">c.</span><span class="option-text">personal</span></label>
+        <label class="mc-option"><input type="radio" name="q25" value="d"><span class="option-letter">d.</span><span class="option-text">movement</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="26"><div class="q-num">26.</div><div class="q-body"><div class="q-text">Which optical illusion is created by a shadow?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q26" value="a"><span class="option-letter">a.</span><span class="option-text">Optical illusion 1</span></label>
+        <label class="mc-option"><input type="radio" name="q26" value="b"><span class="option-letter">b.</span><span class="option-text">Optical illusion 2</span></label>
+        <label class="mc-option"><input type="radio" name="q26" value="c"><span class="option-letter">c.</span><span class="option-text">Optical illusion 3</span></label>
+        <label class="mc-option"><input type="radio" name="q26" value="d"><span class="option-letter">d.</span><span class="option-text">All three optical illusions</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="27"><div class="q-num">27.</div><div class="q-body"><div class="q-text">In optical illusion 3, why does it look like the circles are moving?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q27" value="a"><span class="option-letter">a.</span><span class="option-text">Because the brain is used to seeing circles turn.</span></label>
+        <label class="mc-option"><input type="radio" name="q27" value="b"><span class="option-letter">b.</span><span class="option-text">Because they are all different sizes.</span></label>
+        <label class="mc-option"><input type="radio" name="q27" value="c"><span class="option-letter">c.</span><span class="option-text">Because of the color of the background.</span></label>
+        <label class="mc-option"><input type="radio" name="q27" value="d"><span class="option-letter">d.</span><span class="option-text">Because of the shadows they create.</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="28"><div class="q-num">28.</div><div class="q-body"><div class="q-text">The following sentence would be best placed at the end of which paragraph? <em>However one thing is for certain: optical illusions remind us how amazing our brains are.</em></div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q28" value="a"><span class="option-letter">a.</span><span class="option-text">Paragraph A</span></label>
+        <label class="mc-option"><input type="radio" name="q28" value="b"><span class="option-letter">b.</span><span class="option-text">Paragraph B</span></label>
+        <label class="mc-option"><input type="radio" name="q28" value="c"><span class="option-letter">c.</span><span class="option-text">Paragraph C</span></label>
+        <label class="mc-option"><input type="radio" name="q28" value="d"><span class="option-letter">d.</span><span class="option-text">Paragraph D</span></label>
+      </div></div></div>
+    </div>
+  </div>
+
+  <!-- LESSON B: Hypnagogic Hallucinations -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Hypnagogic Hallucinations</span><span class="lesson-tag">Lesson B &bull; Questions 29–38</span></div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> It's nighttime, and I'm in bed. My mind is half asleep and half awake. I see something moving in the corner of the room, so I turn to look. I see something large flying towards me and become frightened. It's too big to be a fly, but … what is it? At that point, I become fully awake. I sit up and look around. There are no large, flying objects in the room. I sigh, turn on my side, and fall back asleep.</p>
+      <p><span class="para-label">[B]</span> What just happened? Why do our minds play tricks on us when we're half asleep? Is it just me, or do other people experience this as well? It turns out that I'm not the only one. At least ten percent of people experience the same thing. They are called "hypnagogic hallucinations."</p>
+      <p><span class="para-label">[C]</span> "Hypnagogic" refers to being awake and being asleep at the same time. Hallucinations are when you see or hear something that you think is real, but is just an illusion. Hypnagogic hallucinations usually happen before we enter a period of sleep called "REM sleep." This could explain why some of us think we see moving objects at night.</p>
+      <p><span class="para-label">[D]</span> Usually, these hallucinations are nothing to worry about. But if they happen very often, or make it difficult to go back to sleep, then it may be best to see a doctor. Otherwise, you can go back to sleep and rest easy, knowing that those huge, floating objects are just in your head.</p>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for each question.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="29"><div class="q-num">29.</div><div class="q-body"><div class="q-text">The main purpose of the passage is to ____.</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q29" value="a"><span class="option-letter">a.</span><span class="option-text">give advice to people who find it hard to fall asleep</span></label>
+        <label class="mc-option"><input type="radio" name="q29" value="b"><span class="option-letter">b.</span><span class="option-text">explain why people usually dream during REM sleep</span></label>
+        <label class="mc-option"><input type="radio" name="q29" value="c"><span class="option-letter">c.</span><span class="option-text">describe a strange experience some people have during sleep</span></label>
+        <label class="mc-option"><input type="radio" name="q29" value="d"><span class="option-letter">d.</span><span class="option-text">tell a story about someone who had a strange dream</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="30"><div class="q-num">30.</div><div class="q-body"><div class="q-text">What is the best definition of a "hypnagogic hallucination"?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q30" value="a"><span class="option-letter">a.</span><span class="option-text">a type of person who doesn't sleep very well</span></label>
+        <label class="mc-option"><input type="radio" name="q30" value="b"><span class="option-letter">b.</span><span class="option-text">a type of illusion we see when we're half asleep</span></label>
+        <label class="mc-option"><input type="radio" name="q30" value="c"><span class="option-letter">c.</span><span class="option-text">a period of sleep in which we are most likely to dream</span></label>
+        <label class="mc-option"><input type="radio" name="q30" value="d"><span class="option-letter">d.</span><span class="option-text">a problem people have that makes them move around in their sleep</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="31"><div class="q-num">31.</div><div class="q-body"><div class="q-text">Which word from the passage is a synonym of "illusion"?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q31" value="a"><span class="option-letter">a.</span><span class="option-text">REM</span></label>
+        <label class="mc-option"><input type="radio" name="q31" value="b"><span class="option-letter">b.</span><span class="option-text">flying</span></label>
+        <label class="mc-option"><input type="radio" name="q31" value="c"><span class="option-letter">c.</span><span class="option-text">hallucination</span></label>
+        <label class="mc-option"><input type="radio" name="q31" value="d"><span class="option-letter">d.</span><span class="option-text">hypnagogic</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="32"><div class="q-num">32.</div><div class="q-body"><div class="q-text">How common are hypnagogic hallucinations?</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q32" value="a"><span class="option-letter">a.</span><span class="option-text">Most people experience them.</span></label>
+        <label class="mc-option"><input type="radio" name="q32" value="b"><span class="option-letter">b.</span><span class="option-text">About two thirds of people experience them.</span></label>
+        <label class="mc-option"><input type="radio" name="q32" value="c"><span class="option-letter">c.</span><span class="option-text">Only one percent of people experience them.</span></label>
+        <label class="mc-option"><input type="radio" name="q32" value="d"><span class="option-letter">d.</span><span class="option-text">About 1 in 10 people experience them.</span></label>
+      </div></div></div>
+      <div class="question-row" data-q="33"><div class="q-num">33.</div><div class="q-body"><div class="q-text">The author probably thinks that ____.</div><div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q33" value="a"><span class="option-letter">a.</span><span class="option-text">anyone who has hypnagogic hallucinations should see a doctor</span></label>
+        <label class="mc-option"><input type="radio" name="q33" value="b"><span class="option-letter">b.</span><span class="option-text">people experience more hypnagogic hallucinations as they get older</span></label>
+        <label class="mc-option"><input type="radio" name="q33" value="c"><span class="option-letter">c.</span><span class="option-text">hypnagogic hallucinations are usually nothing to worry about</span></label>
+        <label class="mc-option"><input type="radio" name="q33" value="d"><span class="option-letter">d.</span><span class="option-text">hypnagogic hallucinations can lead to more serious problems</span></label>
+      </div></div></div>
+    </div>
+  </div>
+
+  <!-- LESSON B: Conjunctions -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Understanding Conjunctions</span><span class="lesson-tag">Lesson B &bull; Questions 34–38</span></div>
+    <div class="directions-bar" style="border-top:1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0;">Directions: Complete each sentence using the correct conjunction from the box. Use each conjunction only once.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="34"><div class="q-num">34.</div><div class="q-body">
+        <div class="word-box"><span class="word-pill">and</span><span class="word-pill">because</span><span class="word-pill">but</span><span class="word-pill">so</span><span class="word-pill">when</span></div>
+        <div class="fill-sentence">It was expensive, <select class="answer-select" id="q34"><option value="">— select —</option><option value="and">and</option><option value="because">because</option><option value="but">but</option><option value="so">so</option><option value="when">when</option></select> I still bought it.</div>
+      </div></div>
+      <div class="question-row" data-q="35"><div class="q-num">35.</div><div class="q-body"><div class="fill-sentence">He couldn't sleep <select class="answer-select" id="q35"><option value="">— select —</option><option value="and">and</option><option value="because">because</option><option value="but">but</option><option value="so">so</option><option value="when">when</option></select> of the noise.</div></div></div>
+      <div class="question-row" data-q="36"><div class="q-num">36.</div><div class="q-body"><div class="fill-sentence">She turned on the lights, <select class="answer-select" id="q36"><option value="">— select —</option><option value="and">and</option><option value="because">because</option><option value="but">but</option><option value="so">so</option><option value="when">when</option></select> she looked around the room.</div></div></div>
+      <div class="question-row" data-q="37"><div class="q-num">37.</div><div class="q-body"><div class="fill-sentence">I gave him some money <select class="answer-select" id="q37"><option value="">— select —</option><option value="and">and</option><option value="because">because</option><option value="but">but</option><option value="so">so</option><option value="when">when</option></select> he could buy some lunch.</div></div></div>
+      <div class="question-row" data-q="38"><div class="q-num">38.</div><div class="q-body"><div class="fill-sentence">She began researching sleep hallucinations <select class="answer-select" id="q38"><option value="">— select —</option><option value="and">and</option><option value="because">because</option><option value="but">but</option><option value="so">so</option><option value="when">when</option></select> she got up the next morning.</div></div></div>
+    </div>
+  </div>
+
+  <!-- LESSON B: Vocabulary -->
+  <div class="test-section">
+    <div class="section-header"><span class="section-title">Vocabulary</span><span class="lesson-tag">Lesson B &bull; Questions 39–46</span></div>
+    <div class="directions-bar" style="border-top:1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0;">Directions: Complete each sentence with the correct word from the box. Then choose two or more answers.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="39"><div class="q-num">39.</div><div class="q-body">
+        <div class="word-box"><span class="word-pill">mistake</span><span class="word-pill">mind</span><span class="word-pill">therefore</span><span class="word-pill">trick</span></div>
+        <div class="fill-sentence">There must be some <select class="answer-select" id="q39"><option value="">— select —</option><option value="mistake">mistake</option><option value="mind">mind</option><option value="therefore">therefore</option><option value="trick">trick</option></select>. I didn't order a pizza.</div>
+      </div></div>
+      <div class="question-row" data-q="40"><div class="q-num">40.</div><div class="q-body"><div class="fill-sentence">People have always been interested in the meaning of dreams. <select class="answer-select" id="q40"><option value="">— select —</option><option value="mistake">mistake</option><option value="mind">mind</option><option value="therefore">Therefore</option><option value="trick">trick</option></select>, many people have researched this topic.</div></div></div>
+      <div class="question-row" data-q="41"><div class="q-num">41.</div><div class="q-body"><div class="fill-sentence">The memory of that day is still fresh in my <select class="answer-select" id="q41"><option value="">— select —</option><option value="mistake">mistake</option><option value="mind">mind</option><option value="therefore">therefore</option><option value="trick">trick</option></select>. I remember it like it was yesterday.</div></div></div>
+      <div class="question-row" data-q="42"><div class="q-num">42.</div><div class="q-body"><div class="fill-sentence">She wasn't sure if she had really seen a car, or it was just a <select class="answer-select" id="q42"><option value="">— select —</option><option value="mistake">mistake</option><option value="mind">mind</option><option value="therefore">therefore</option><option value="trick">trick</option></select> of the light.</div></div></div>
+      <div class="question-row" data-q="43"><div class="q-num">43.</div><div class="q-body">
+        <div class="q-text">Which of the following are <em>personal</em> questions? (Choose two or more)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q43" value="a"><span class="option-letter">a.</span><span class="option-text">How much do you weigh?</span></label>
+          <label class="mc-option"><input type="checkbox" name="q43" value="b"><span class="option-letter">b.</span><span class="option-text">What's the weather like?</span></label>
+          <label class="mc-option"><input type="checkbox" name="q43" value="c"><span class="option-letter">c.</span><span class="option-text">In which country is London?</span></label>
+          <label class="mc-option"><input type="checkbox" name="q43" value="d"><span class="option-letter">d.</span><span class="option-text">Do you want to have children?</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="44"><div class="q-num">44.</div><div class="q-body">
+        <div class="q-text">It is <em>impossible</em> for ____. (Choose two or more)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q44" value="a"><span class="option-letter">a.</span><span class="option-text">people to swim</span></label>
+          <label class="mc-option"><input type="checkbox" name="q44" value="b"><span class="option-letter">b.</span><span class="option-text">cars to crash</span></label>
+          <label class="mc-option"><input type="checkbox" name="q44" value="c"><span class="option-letter">c.</span><span class="option-text">fish to talk</span></label>
+          <label class="mc-option"><input type="checkbox" name="q44" value="d"><span class="option-letter">d.</span><span class="option-text">pigs to fly</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="45"><div class="q-num">45.</div><div class="q-body">
+        <div class="q-text">If you <em>believe</em> something, you ____. (Choose two or more)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q45" value="a"><span class="option-letter">a.</span><span class="option-text">think it is true</span></label>
+          <label class="mc-option"><input type="checkbox" name="q45" value="b"><span class="option-letter">b.</span><span class="option-text">know it is real</span></label>
+          <label class="mc-option"><input type="checkbox" name="q45" value="c"><span class="option-letter">c.</span><span class="option-text">hope it will happen</span></label>
+          <label class="mc-option"><input type="checkbox" name="q45" value="d"><span class="option-letter">d.</span><span class="option-text">keep it warm</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="46"><div class="q-num">46.</div><div class="q-body">
+        <div class="q-text">An example of something that can be <em>straight</em> is ____. (Choose two or more)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q46" value="a"><span class="option-letter">a.</span><span class="option-text">hair</span></label>
+          <label class="mc-option"><input type="checkbox" name="q46" value="b"><span class="option-letter">b.</span><span class="option-text">a ball</span></label>
+          <label class="mc-option"><input type="checkbox" name="q46" value="c"><span class="option-letter">c.</span><span class="option-text">a line</span></label>
+          <label class="mc-option"><input type="checkbox" name="q46" value="d"><span class="option-letter">d.</span><span class="option-text">a wheel</span></label>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="warning-bar" id="warning-bar">Please answer all questions before submitting.</div>
+  <div class="submit-area"><button class="submit-btn" id="submit-btn" onclick="submitTest()">Submit Test</button></div>
+  <div class="results-card" id="results-card">
+    <div class="score-display" id="score-display"></div>
+    <div class="score-label">out of 46</div>
+    <div class="score-meta" id="score-meta"></div>
+    <div class="status-msg" id="status-msg"></div>
+  </div>
+</div>
+<script>
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbzZUJT_wjC26O5b4rG-EWtIemg6gbZ7dMP0JRKrfAVfPfmskszGPjRgaVm_ovEkL7Fczw/exec';
+const ANSWERS={
+  q1:{type:'radio',correct:'a'},q2:{type:'radio',correct:'b'},q3:{type:'radio',correct:'c'},
+  q4:{type:'radio',correct:'c'},q5:{type:'radio',correct:'b'},q6:{type:'radio',correct:'a'},
+  q7:{type:'radio',correct:'c'},q8:{type:'radio',correct:'c'},q9:{type:'radio',correct:'a'},
+  q10:{type:'radio',correct:'c'},
+  q11:{type:'select',correct:'subconscious'},q12:{type:'select',correct:'cause'},
+  q13:{type:'select',correct:'mysterious'},q14:{type:'select',correct:'solution'},
+  q15:{type:'select',correct:'elements'},
+  q16:{type:'select',correct:'result'},q17:{type:'select',correct:'useful'},
+  q18:{type:'select',correct:'last'},q19:{type:'select',correct:'problem'},
+  q20:{type:'select',correct:'a'},q21:{type:'select',correct:'d'},
+  q22:{type:'select',correct:'c'},q23:{type:'select',correct:'b'},
+  q24:{type:'radio',correct:'a'},q25:{type:'radio',correct:'b'},q26:{type:'radio',correct:'b'},
+  q27:{type:'radio',correct:'a'},q28:{type:'radio',correct:'c'},
+  q29:{type:'radio',correct:'c'},q30:{type:'radio',correct:'b'},q31:{type:'radio',correct:'c'},
+  q32:{type:'radio',correct:'d'},q33:{type:'radio',correct:'c'},
+  q34:{type:'select',correct:'but'},q35:{type:'select',correct:'because'},
+  q36:{type:'select',correct:'and'},q37:{type:'select',correct:'so'},
+  q38:{type:'select',correct:'when'},
+  q39:{type:'select',correct:'mistake'},q40:{type:'select',correct:'Therefore'},
+  q41:{type:'select',correct:'mind'},q42:{type:'select',correct:'trick'},
+  q43:{type:'multi',correct:['a','d']},q44:{type:'multi',correct:['c','d']},
+  q45:{type:'multi',correct:['a','b']},q46:{type:'multi',correct:['a','c']},
+};
+function getAnswer(qid){const info=ANSWERS[qid];if(!info)return null;if(info.type==='radio'){const c=document.querySelector(`input[name="${qid}"]:checked`);return c?c.value:null;}if(info.type==='select'){const s=document.getElementById(qid);return s&&s.value?s.value:null;}if(info.type==='multi'){const b=document.querySelectorAll(`input[name="${qid}"]:checked`);const v=Array.from(b).map(x=>x.value).sort();return v.length>0?v:null;}return null;}
+function getRawAnswer(qid){const a=getAnswer(qid);if(a===null)return'';if(Array.isArray(a))return a.join('+');return a;}
+function isCorrect(qid){const info=ANSWERS[qid];const a=getAnswer(qid);if(a===null)return false;if(info.type==='multi'){const c=[...info.correct].sort();return JSON.stringify(a)===JSON.stringify(c);}return a===info.correct;}
+function submitTest(){
+  const name=document.getElementById('student-name').value.trim();
+  const sid=document.getElementById('student-id').value.trim();
+  if(!name||!sid){alert('Please enter your name and student number before submitting.');return;}
+  const unanswered=Object.keys(ANSWERS).filter(qid=>getAnswer(qid)===null);
+  document.querySelectorAll('.question-row[data-q]').forEach(row=>{const qn='q'+row.getAttribute('data-q');row.classList.toggle('unanswered',unanswered.includes(qn));});
+  if(unanswered.length>0){const wb=document.getElementById('warning-bar');wb.textContent=`Please answer all questions. ${unanswered.length} question(s) remain unanswered.`;wb.classList.add('visible');document.querySelector('.question-row.unanswered').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  document.getElementById('warning-bar').classList.remove('visible');
+  let score=0;const responses={};
+  for(const qid of Object.keys(ANSWERS)){const ok=isCorrect(qid);if(ok)score++;responses[qid]={answer:getRawAnswer(qid),correct:ok?1:0};}
+  const pct=Math.round((score/46)*100);const timestamp=new Date().toLocaleString('en-GB');
+  document.getElementById('score-display').textContent=score;
+  document.getElementById('score-meta').innerHTML=`<strong>${name}</strong> &bull; Student No. ${sid}<br>${pct}% &bull; ${timestamp}`;
+  const btn=document.getElementById('submit-btn');btn.disabled=true;btn.textContent='Submitting…';
+  const statusEl=document.getElementById('status-msg');statusEl.textContent='Sending results to grade sheet…';statusEl.className='status-msg';
+  document.getElementById('results-card').classList.add('visible');
+  document.getElementById('results-card').scrollIntoView({behavior:'smooth'});
+  fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({timestamp,name,studentId:sid,score,total:46,percent:pct,responses})})
+  .then(()=>{statusEl.textContent='Results sent to grade sheet successfully.';statusEl.className='status-msg ok';btn.textContent='Submitted';})
+  .catch(()=>{statusEl.textContent='Could not reach grade sheet. Please screenshot this result.';statusEl.className='status-msg err';btn.textContent='Submitted';});
+}
+</script>
+</body>
+</html>
